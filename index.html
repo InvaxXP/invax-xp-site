@@ -243,3 +243,17 @@
           document.getElementById('receiptBox').style.display = 'block';
         }
       }, 1000);
+    }
+
+    function copyOrderDetails() {
+      const text = `Invax Xp Order Details (Pending Verification):
+Order ID: ${document.getElementById('receiptOrderId')?.innerText || ''}
+Product: ${document.getElementById('receiptProduct')?.innerText || ''} (${document.getElementById('receiptPlan')?.innerText || ''})
+Amount: ${document.getElementById('receiptAmount')?.innerText || ''}
+UTR: ${document.getElementById('receiptUtr')?.innerText || ''}
+Screenshot: ${document.getElementById('receiptSsName')?.innerText || ''}`;
+      navigator.clipboard.writeText(text).then(() => alert('Order details copied! Send them with your screenshot to @Invaxxp.'));
+    }
+  </script>
+</body>
+</html>
