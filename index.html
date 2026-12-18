@@ -201,17 +201,6 @@
       margin-bottom: 12px;
     }
 
-    .tg-link {
-      display: inline-block;
-      padding: 10px 20px;
-      background: #229ed9;
-      color: #ffffff;
-      font-weight: 700;
-      text-decoration: none;
-      border-radius: 8px;
-      margin-bottom: 8px;
-    }
-
     .copy-btn {
       margin-top: 4px;
       padding: 8px 16px;
@@ -243,12 +232,6 @@
       font-size: 14px;
       color: #cbd5e1;
     }
-
-    footer a {
-      color: #38bdf8;
-      text-decoration: none;
-      font-weight: 600;
-    }
   </style>
 </head>
 <body>
@@ -256,7 +239,7 @@
     <header>
       <div class="badge">INVAX XP OFFICIAL</div>
       <h1>Hiji Didi Plans</h1>
-      <p class="subtitle">प्लान चुनें, QR से पेमेंट करें, UTR डालें और Telegram (@Invaxxp) पर तुरंत डिलीवरी लें।</p>
+      <p class="subtitle">प्लान चुनें, QR से पेमेंट करें और सही 12-digit UTR सबमिट करें। बैंक में क्रेडिट वेरिफ़ाई होने के बाद ही एक्सेस दिया जाएगा।</p>
     </header>
 
     <section class="plans">
@@ -289,7 +272,7 @@
     </section>
 
     <footer>
-      <p>Support &amp; Payments: <a href="https://t.me/Invaxxp" target="_blank" rel="noopener noreferrer">Contact on Telegram (@Invaxxp)</a></p>
+      <p>पेमेंट वेरिफ़ाई होने के बाद ही एक्सेस मिलेगा। फ़ेक या बिना-भुगतान UTR पर कोई डिलीवरी नहीं होगी।</p>
     </footer>
   </div>
 
@@ -303,30 +286,30 @@
       <div class="qr-box">
         <img src="Screenshot_20261218-114345_Photos~2.jpg" alt="Payment QR Code" />
       </div>
-      </div>
 
-      <label for="utrInput">UTR / Transaction Reference Number</label>
-      <input type="text" id="utrInput" placeholder="12-digit UTR enter karein" />
-      <button class="btn" style="margin-top:12px;" onclick="generateReceipt()">Confirm Order</button>
+      <label for="utrInput">UTR / Transaction Reference Number (12 digits)</label>
+      <input type="text" id="utrInput" inputmode="numeric" maxlength="12" placeholder="12-digit UTR enter karein" />
+
+      <label style="display:flex; align-items:flex-start; gap:8px; margin-top:10px; font-size:12px; color:#94a3b8;">
+        <input type="checkbox" id="paidCheck" style="width:auto; margin-top:3px;" />
+        <span>मैंने QR पर पूरा अमाउंट भेज दिया है। बैंक में क्रेडिट वेरिफ़ाई होने के बाद ही एक्सेस मिलेगा।</span>
+      </label>
+
+      <button class="btn" style="margin-top:12px;" onclick="generateReceipt()">Submit for Verification</button>
 
       <div class="receipt" id="receiptBox" style="display:none;">
         <div class="receipt-lines">
+          <div>Status: <strong style="color:#fbbf24;">Pending Verification</strong></div>
           <div>Order ID: <strong id="receiptOrderId"></strong></div>
           <div>Plan: <strong id="receiptPlan"></strong></div>
           <div>Amount: <strong id="receiptAmount"></strong></div>
           <div>UTR: <strong id="receiptUtr"></strong></div>
         </div>
 
-        <p style="margin: 0 0 6px; font-size: 14px; color: #e2e8f0;">
-          Order ID और UTR के साथ प्रोडक्ट लेने के लिए Telegram पर मैसेज करें:
+        <p style="margin: 0 0 10px; font-size: 13px; color: #e2e8f0;">
+          पहले Details Copy करें। आपके UPI/बैंक में अमाउंट क्रेडिट दिखने पर ही आगे की प्रक्रिया होगी।
         </p>
-        <p style="margin: 0 0 12px; font-size: 16px; font-weight: 700; color: #38bdf8;">
-          @Invaxxp
-        </p>
-        <a href="https://t.me/Invaxxp" target="_blank" rel="noopener noreferrer" class="tg-link">
-          Message on Telegram
-        </a>
-        <br />
+
         <button type="button" class="copy-btn" onclick="copyOrderDetails()">
           Copy Order Details
         </button>
@@ -346,6 +329,7 @@
       document.getElementById('modalPlan').innerText = plan;
       document.getElementById('modalAmount').innerText = amount;
       document.getElementById('utrInput').value = '';
+      document.getElementById('paidCheck').checked = false;
       document.getElementById('receiptBox').style.display = 'none';
       document.getElementById('orderModal').classList.add('open');
     }
@@ -356,10 +340,18 @@
 
     function generateReceipt() {
       const utr = document.getElementById('utrInput').value.trim();
-      if (!utr) {
-        alert('कृपया UTR नंबर डालें।');
+      const paidChecked = document.getElementById('paidCheck').checked;
+
+      if (!/^\d{12}$/.test(utr)) {
+        alert('कृपया सही 12-digit numeric UTR नंबर डालें।');
         return;
       }
+
+      if (!paidChecked) {
+        alert('कृपया पहले पेमेंट कन्फ़र्मेशन बॉक्स टिक करें।');
+        return;
+      }
+
       const orderId = 'IXP-' + Math.floor(100000 + Math.random() * 900000);
       document.getElementById('receiptOrderId').innerText = orderId;
       document.getElementById('receiptPlan').innerText = currentPlan;
@@ -374,14 +366,14 @@
       const amount = document.getElementById('receiptAmount')?.innerText || '';
       const utr = document.getElementById('receiptUtr')?.innerText || '';
 
-      const text = `Invax Xp Order Details:
+      const text = `Invax Xp Order Details (Pending Verification):
 Order ID: ${orderId}
 Product: Hiji Didi (${plan})
 Amount: ${amount}
 UTR: ${utr}`;
 
       navigator.clipboard.writeText(text).then(() => {
-        alert('Order details copied! अब Telegram (@Invaxxp) पर पेस्ट करके भेज दें।');
+        alert('Order details copied! पेमेंट वेरिफ़ाई होने के बाद ही आगे की डिलीवरी होगी।');
       });
     }
   </script>
