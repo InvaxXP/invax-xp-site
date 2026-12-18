@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invax Xp — Hiji Didi Plans</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { min-height: 100vh; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #f8fafc; background-color: #090d16; line-height: 1.5; }
+    body::before { content: ""; position: fixed; inset: 0; background: linear-gradient(rgba(9, 13, 22, 0.72), rgba(9, 13, 22, 0.86)), url("../1797411293_ac83596d.jpg") center / cover no-repeat; z-index: -1; pointer-events: none; }
+    .container { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
+    .back-link { display: inline-block; margin-bottom: 16px; color: #38bdf8; text-decoration: none; font-weight: 700; }
+    header { text-align: center; margin-bottom: 32px; padding: 28px 20px; border-radius: 18px; background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.22); backdrop-filter: blur(8px); }
+    .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #38bdf8; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); margin-bottom: 12px; }
+    h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 800; margin-bottom: 8px; }
+    .subtitle { color: #cbd5e1; font-size: 15px; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 32px; }
+    .card { background: rgba(15, 23, 42, 0.84); border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+    .plan-name { font-size: 18px; font-weight: 700; }
+    .price { font-size: 32px; font-weight: 800; color: #38bdf8; margin: 8px 0; }
+    .desc { font-size: 14px; color: #cbd5e1; }
+    .btn { width: 100%; padding: 12px 16px; border: none; border-radius: 10px; font-size: 15px; font-weight: 700; cursor: pointer; background: #229ed9; color: #fff; }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.82); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
+    .modal-backdrop.open { display: flex; }
+    .modal { width: 100%; max-width: 460px; max-height: 92vh; overflow-y: auto; background: #0f172a; border: 1px solid rgba(148, 163, 184, 0.3); border-radius: 16px; padding: 24px; }
+    .qr-box { text-align: center; background: #fff; padding: 12px; border-radius: 12px; margin: 14px 0; }
+    .qr-box img { max-width: 200px; width: 100%; height: auto; display: block; margin: 0 auto; }
+    label { display: block; font-size: 13px; color: #cbd5e1; margin: 10px 0 6px; }
+    input[type="text"], input[type="file"] { width: 100%; padding: 10px 12px; border-radius: 8px; border: 1px solid #334155; background: #020617; color: #f8fafc; font-size: 14px; }
+    .preview-img { display: none; max-width: 100%; max-height: 180px; border-radius: 10px; margin-top: 10px; border: 1px solid #334155; object-fit: contain; background: #020617; }
+    .timer-box { display: none; margin-top: 14px; padding: 14px; border-radius: 12px; background: rgba(251, 191, 36, 0.12); border: 1px solid #f59e0b; text-align: center; color: #fde68a; font-weight: 700; }
+    .receipt { margin-top: 16px; padding: 14px; border-radius: 12px; background: rgba(34, 158, 217, 0.12); border: 1px solid #229ed9; text-align: center; }
+    .receipt-lines { text-align: left; font-size: 14px; color: #e2e8f0; margin-bottom: 12px; }
+    .tg-link { display: inline-block; padding: 10px 20px; background: #229ed9; color: #fff; font-weight: 700; text-decoration: none; border-radius: 8px; margin-bottom: 8px; }
+    .copy-btn { margin-top: 4px; padding: 8px 16px; background: transparent; color: #38bdf8; border: 1px solid #38bdf8; border-radius: 8px; font-weight: 600; cursor: pointer; }
+    .close-btn { margin-top: 14px; width: 100%; padding: 9px; border-radius: 8px; border: 1px solid #475569; background: transparent; color: #cbd5e1; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a class="back-link" href="../">← All Products</a>
+    <header>
+      <div class="badge">INVAX XP OFFICIAL</div>
+      <h1>Hiji Didi Plans</h1>
+      <p class="subtitle">Choose a plan, pay via QR, enter UTR and screenshot — Telegram unlocks after 30 seconds.</p>
+    </header>
+    <section class="plans">
+      <div class="card"><div><div class="plan-name">1 Day Pass</div><div class="price">₹95</div><p class="desc">24-hour Hiji Didi access.</p></div><button class="btn" onclick="openModal('1 Day Pass', '₹95')">Buy 1 Day</button></div>
+      <div class="card"><div><div class="plan-name">7 Days Pass</div><div class="price">₹350</div><p class="desc">Full 7-day Hiji Didi access.</p></div><button class="btn" onclick="openModal('7 Days Pass', '₹350')">Buy 7 Days</button></div>
+      <div class="card"><div><div class="plan-name">30 Days Pass</div><div class="price">₹850</div><p class="desc">Full 30-day Hiji Didi access.</p></div><button class="btn" onclick="openModal('30 Days Pass', '₹850')">Buy 30 Days</button></div>
+    </section>
+  </div>
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal">
+      <h2>Order &amp; Payment</h2>
+      <p style="font-size:14px;color:#cbd5e1;">Selected: <strong id="modalPlan">-</strong> (<strong id="modalAmount">-</strong>)</p>
+      <div class="qr-box"><img src="../Screenshot_20261218-114345_Photos~2.jpg" alt="Payment QR Code" /></div>
+      <label for="utrInput">UTR / Transaction Reference Number (12 digits)</label>
+      <input type="text" id="utrInput" inputmode="numeric" maxlength="12" placeholder="Enter 12-digit UTR" />
+      <label for="ssInput">Payment Screenshot (Required)</label>
+      <input type="file" id="ssInput" accept="image/*" onchange="previewScreenshot()" />
+      <img id="ssPreview" class="preview-img" alt="Screenshot Preview" />
+      <label style="display:flex;align-items:flex-start;gap:8px;margin-top:10px;font-size:12px;color:#94a3b8;">
+        <input type="checkbox" id="paidCheck" style="width:auto;margin-top:3px;" />
+        <span>I have sent the full amount to the QR code. Access is granted only after bank credit verification.</span>
+      </label>
+      <button id="submitBtn" class="btn" style="margin-top:12px;" onclick="startTimerAndReceipt()">Submit &amp; Start 30s Timer</button>
+      <div id="timerBox" class="timer-box">Verifying payment... Please wait <span id="countdownText">30</span> seconds.</div>
+      <div class="receipt" id="receiptBox" style="display:none;">
+        <div class="receipt-lines">
+          <div>Order ID: <strong id="receiptOrderId"></strong></div>
+          <div>Product: <strong>Hiji Didi</strong></div>
+          <div>Plan: <strong id="receiptPlan"></strong></div>
+          <div>Amount: <strong id="receiptAmount"></strong></div>
+          <div>UTR: <strong id="receiptUtr"></strong></div>
+          <div>Screenshot: <strong id="receiptSsName"></strong></div>
+        </div>
+        <a href="https://t.me/Invaxxp" target="_blank" rel="noopener noreferrer" class="tg-link">Open Telegram (@Invaxxp)</a><br />
+        <button type="button" class="copy-btn" onclick="copyOrderDetails()">Copy Order Details</button>
+      </div>
+      <button class="close-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+  <script>
+    let currentPlan = '', currentAmount = '', timerInterval = null;
+    function clearTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } }
+    function openModal(plan, amount) {
+      clearTimer(); currentPlan = plan; currentAmount = amount;
+      document.getElementById('modalPlan').innerText = plan; document.getElementById('modalAmount').innerText = amount;
+      document.getElementById('utrInput').value = ''; document.getElementById('ssInput').value = ''; document.getElementById('paidCheck').checked = false;
+      const p = document.getElementById('ssPreview'); p.src = ''; p.style.display = 'none';
+      const b = document.getElementById('submitBtn'); b.disabled = false; b.innerText = 'Submit & Start 30s Timer';
+      document.getElementById('timerBox').style.display = 'none'; document.getElementById('receiptBox').style.display = 'none';
+      document.getElementById('orderModal').classList.add('open');
+    }
+    function closeModal() { clearTimer(); document.getElementById('orderModal').classList.remove('open'); }
+    function previewScreenshot() {
+      const f = document.getElementById('ssInput').files[0], p = document.getElementById('ssPreview');
+      if (!f) { p.src = ''; p.style.display = 'none'; return; }
+      p.src = URL.createObjectURL(f); p.style.display = 'block';
+    }
+    function startTimerAndReceipt() {
+      const utr = document.getElementById('utrInput').value.trim(), f = document.getElementById('ssInput').files[0], paid = document.getElementById('paidCheck').checked;
+      if (!/^\d{12}$/.test(utr)) return alert('Please enter a valid 12-digit numeric UTR number.');
+      if (!f) return alert('Please upload your payment screenshot.');
+      if (!paid) return alert('Please check the payment confirmation box first.');
+      clearTimer();
+      document.getElementById('receiptOrderId').innerText = 'IXP-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('receiptPlan').innerText = currentPlan; document.getElementById('receiptAmount').innerText = currentAmount;
+      document.getElementById('receiptUtr').innerText = utr; document.getElementById('receiptSsName').innerText = f.name;
+      const b = document.getElementById('submitBtn'); b.disabled = true; b.innerText = 'Timer Running...';
+      let s = 30; document.getElementById('countdownText').innerText = s; document.getElementById('timerBox').style.display = 'block';
+      timerInterval = setInterval(() => {
+        s -= 1; document.getElementById('countdownText').innerText = Math.max(0, s);
+        if (s <= 0) { clearTimer(); document.getElementById('timerBox').style.display = 'none'; b.innerText = 'Telegram Link Unlocked'; document.getElementById('receiptBox').style.display = 'block'; }
+      }, 1000);
+    }
+    function copyOrderDetails() {
+      const t = `Invax Xp Order Details:\nOrder ID: ${document.getElementById('receiptOrderId').innerText}\nProduct: Hiji Didi (${document.getElementById('receiptPlan').innerText})\nAmount: ${document.getElementById('receiptAmount').innerText}\nUTR: ${document.getElementById('receiptUtr').innerText}\nScreenshot: ${document.getElementById('receiptSsName').innerText}`;
+      navigator.clipboard.writeText(t).then(() => alert('Order details copied!'));
+    }
+  </script>
+</body>
+</html>
