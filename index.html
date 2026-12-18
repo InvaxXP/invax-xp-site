@@ -9,14 +9,13 @@
     body { min-height: 100vh; font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: #f8fafc; background-color: #090d16; line-height: 1.5; }
     body::before { content: ""; position: fixed; inset: 0; background: linear-gradient(rgba(9, 13, 22, 0.72), rgba(9, 13, 22, 0.86)), url("1797411293_ac83596d.jpg") center / cover no-repeat; z-index: -1; pointer-events: none; }
     .container { max-width: 960px; margin: 0 auto; padding: 36px 20px 64px; }
-    header { text-align: center; margin-bottom: 24px; padding: 28px 20px; border-radius: 18px; background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.22); backdrop-filter: blur(8px); }
+    header { text-align: center; margin-bottom: 32px; padding: 28px 20px; border-radius: 18px; background: rgba(15, 23, 42, 0.78); border: 1px solid rgba(148, 163, 184, 0.22); backdrop-filter: blur(8px); }
     .badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: #38bdf8; background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.35); margin-bottom: 12px; }
     h1 { font-size: clamp(28px, 5vw, 42px); font-weight: 800; margin-bottom: 8px; }
     .subtitle { color: #cbd5e1; font-size: 15px; }
-    .tabs { display: flex; justify-content: center; gap: 10px; margin-bottom: 24px; flex-wrap: wrap; }
-    .tab-btn { padding: 10px 18px; border-radius: 10px; border: 1px solid rgba(148, 163, 184, 0.3); background: rgba(15, 23, 42, 0.84); color: #cbd5e1; font-weight: 700; cursor: pointer; }
-    .tab-btn.active { background: #229ed9; color: #ffffff; border-color: #229ed9; }
-    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; margin-bottom: 32px; }
+    .section-block { margin-bottom: 34px; }
+    .section-heading { font-size: 22px; font-weight: 800; color: #f1f5f9; margin-bottom: 14px; padding-left: 10px; border-left: 4px solid #38bdf8; }
+    .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
     .card { background: rgba(15, 23, 42, 0.84); border: 1px solid rgba(148, 163, 184, 0.24); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
     .plan-name { font-size: 18px; font-weight: 700; color: #f1f5f9; }
     .price { font-size: 32px; font-weight: 800; color: #38bdf8; margin: 8px 0; }
@@ -47,52 +46,53 @@
   <div class="container">
     <header>
       <div class="badge">INVAX XP OFFICIAL</div>
-      <h1 id="pageTitle">Hiji Didi Plans</h1>
-      <p class="subtitle">Choose a product &amp; plan, pay via QR, enter UTR and screenshot — Telegram unlocks after 30s.</p>
+      <h1>Invax Xp Plans</h1>
+      <p class="subtitle">Choose a plan, pay via QR, enter UTR and screenshot — Telegram unlocks after 30 seconds.</p>
     </header>
 
-    <div class="tabs">
-      <button id="tab-p1" class="tab-btn active" onclick="switchProduct('p1')">Product 1: Hiji Didi</button>
-      <button id="tab-p2" class="tab-btn" onclick="switchProduct('p2')">Product 2: Root Yours Device</button>
+    <div class="section-block">
+      <h2 class="section-heading">Hiji Didi Plans</h2>
+      <section class="plans">
+        <div class="card">
+          <div>
+            <div class="plan-name">1 Day Pass</div>
+            <div class="price">₹95</div>
+            <p class="desc">24-hour Hiji Didi access.</p>
+          </div>
+          <button class="btn" onclick="openModal('Hiji Didi', '1 Day Pass', '₹95')">Buy 1 Day</button>
+        </div>
+        <div class="card">
+          <div>
+            <div class="plan-name">7 Days Pass</div>
+            <div class="price">₹350</div>
+            <p class="desc">Full 7-day Hiji Didi access.</p>
+          </div>
+          <button class="btn" onclick="openModal('Hiji Didi', '7 Days Pass', '₹350')">Buy 7 Days</button>
+        </div>
+        <div class="card">
+          <div>
+            <div class="plan-name">30 Days Pass</div>
+            <div class="price">₹850</div>
+            <p class="desc">Full 30-day Hiji Didi access.</p>
+          </div>
+          <button class="btn" onclick="openModal('Hiji Didi', '30 Days Pass', '₹850')">Buy 30 Days</button>
+        </div>
+      </section>
     </div>
 
-    <section id="plans-p1" class="plans">
-      <div class="card">
-        <div>
-          <div class="plan-name">1 Day Pass</div>
-          <div class="price">₹95</div>
-          <p class="desc">24-hour Hiji Didi access.</p>
+    <div class="section-block">
+      <h2 class="section-heading">Root Yours Device</h2>
+      <section class="plans">
+        <div class="card">
+          <div>
+            <div class="plan-name">Root Yours Device</div>
+            <div class="price">₹1,999</div>
+            <p class="desc">Complete Root Yours Device package.</p>
+          </div>
+          <button class="btn" onclick="openModal('Root Yours Device', 'Standard Package', '₹1,999')">Buy Now</button>
         </div>
-        <button class="btn" onclick="openModal('Hiji Didi', '1 Day Pass', '₹95')">Buy 1 Day</button>
-      </div>
-      <div class="card">
-        <div>
-          <div class="plan-name">7 Days Pass</div>
-          <div class="price">₹350</div>
-          <p class="desc">Full 7-day Hiji Didi access.</p>
-        </div>
-        <button class="btn" onclick="openModal('Hiji Didi', '7 Days Pass', '₹350')">Buy 7 Days</button>
-      </div>
-      <div class="card">
-        <div>
-          <div class="plan-name">30 Days Pass</div>
-          <div class="price">₹850</div>
-          <p class="desc">Full 30-day Hiji Didi access.</p>
-        </div>
-        <button class="btn" onclick="openModal('Hiji Didi', '30 Days Pass', '₹850')">Buy 30 Days</button>
-      </div>
-    </section>
-
-    <section id="plans-p2" class="plans" style="display:none;">
-      <div class="card">
-        <div>
-          <div class="plan-name">Root Yours Device</div>
-          <div class="price">₹1,999</div>
-          <p class="desc">Complete Root Yours Device package.</p>
-        </div>
-        <button class="btn" onclick="openModal('Root Yours Device', 'Standard Package', '₹1,999')">Buy Now</button>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <footer>
       <p>Support &amp; Payments: <a href="https://t.me/Invaxxp" target="_blank" rel="noopener noreferrer">Telegram (@Invaxxp)</a></p>
@@ -159,15 +159,6 @@
     let currentPlan = '';
     let currentAmount = '';
     let timerInterval = null;
-
-    function switchProduct(key) {
-      const isP1 = key === 'p1';
-      document.getElementById('tab-p1').classList.toggle('active', isP1);
-      document.getElementById('tab-p2').classList.toggle('active', !isP1);
-      document.getElementById('plans-p1').style.display = isP1 ? 'grid' : 'none';
-      document.getElementById('plans-p2').style.display = isP1 ? 'none' : 'grid';
-      document.getElementById('pageTitle').innerText = isP1 ? 'Hiji Didi Plans' : 'Root Yours Device';
-    }
 
     function clearTimer() {
       if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
