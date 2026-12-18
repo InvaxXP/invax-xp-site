@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Invax Xp — Hiji Didi Plans</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: #f8fafc;
+      background-color: #090d16;
+      line-height: 1.5;
+    }
+
+    /* Full-screen background with dark overlay */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        linear-gradient(rgba(9, 13, 22, 0.72), rgba(9, 13, 22, 0.86)),
+        url("3585.jpg") center / cover no-repeat;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 36px 20px 64px;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 32px;
+      padding: 28px 20px;
+      border-radius: 18px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      backdrop-filter: blur(8px);
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 5vw, 42px);
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      color: #cbd5e1;
+      font-size: 15px;
+    }
+
+    .plans {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 32px;
+    }
+
+    .card {
+      background: rgba(15, 23, 42, 0.84);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 16px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .plan-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .price {
+      font-size: 32px;
+      font-weight: 800;
+      color: #38bdf8;
+      margin: 8px 0;
+    }
+
+    .desc {
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    .btn {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      background: #229ed9;
+      color: #ffffff;
+    }
+
+    .btn:hover {
+      background: #1a88be;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 50;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 460px;
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      border-radius: 16px;
+      padding: 24px;
+    }
+
+    .modal h2 {
+      font-size: 20px;
+      margin-bottom: 12px;
+    }
+
+    .qr-box {
+      text-align: center;
+      background: #ffffff;
+      padding: 12px;
+      border-radius: 12px;
+      margin: 14px 0;
+    }
+
+    .qr-box img {
+      max-width: 200px;
+      width: 100%;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      color: #cbd5e1;
+      margin: 10px 0 6px;
+    }
+
+    input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #334155;
+      background: #020617;
+      color: #f8fafc;
+      font-size: 14px;
+    }
+
+    .receipt {
+      margin-top: 16px;
+      padding: 14px;
+      border-radius: 12px;
+      background: rgba(34, 158, 217, 0.12);
+      border: 1px solid #229ed9;
+      text-align: center;
+    }
+
+    .receipt-lines {
+      text-align: left;
+      font-size: 14px;
+      color: #e2e8f0;
+      margin-bottom: 12px;
+    }
+
+    .tg-link {
+      display: inline-block;
+      padding: 10px 20px;
+      background: #229ed9;
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      border-radius: 8px;
+      margin-bottom: 8px;
+    }
+
+    .copy-btn {
+      margin-top: 4px;
+      padding: 8px 16px;
+      background: transparent;
+      color: #38bdf8;
+      border: 1px solid #38bdf8;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .close-btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 9px;
+      border-radius: 8px;
+      border: 1px solid #475569;
+      background: transparent;
+      color: #cbd5e1;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 20px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      font-size: 14px;
+      color: #cbd5e1;
+    }
+
+    footer a {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="badge">INVAX XP OFFICIAL</div>
+      <h1>Hiji Didi Plans</h1>
+      <p class="subtitle">प्लान चुनें, QR से पेमेंट करें, UTR डालें और Telegram (@Invaxxp) पर तुरंत डिलीवरी लें।</p>
+    </header>
+
+    <section class="plans">
+      <div class="card">
+        <div>
+          <div class="plan-name">1 Day Pass</div>
+          <div class="price">₹95</div>
+          <p class="desc">24 घंटे के लिए Hiji Didi एक्सेस।</p>
+        </div>
+        <button class="btn" onclick="openModal('1 Day Pass', '₹95')">Buy 1 Day</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="plan-name">7 Days Pass</div>
+          <div class="price">₹350</div>
+          <p class="desc">पूरे 7 दिन के लिए Hiji Didi एक्सेस।</p>
+        </div>
+        <button class="btn" onclick="openModal('7 Days Pass', '₹350')">Buy 7 Days</button>
+      </div>
+
+      <div class="card">
+        <div>
+          <div class="plan-name">30 Days Pass</div>
+          <div class="price">₹850</div>
+          <p class="desc">पूरे 30 दिन के लिए Hiji Didi एक्सेस।</p>
+        </div>
+        <button class="btn" onclick="openModal('30 Days Pass', '₹850')">Buy 30 Days</button>
+      </div>
+    </section>
+
+    <footer>
+      <p>Support &amp; Payments: <a href="https://t.me/Invaxxp" target="_blank" rel="noopener noreferrer">Contact on Telegram (@Invaxxp)</a></p>
+    </footer>
+  </div>
+
+  <div class="modal-backdrop" id="orderModal">
+    <div class="modal">
+      <h2>Order &amp; Payment</h2>
+      <p style="font-size:14px; color:#cbd5e1;">
+        Selected: <strong id="modalPlan">-</strong> (<strong id="modalAmount">-</strong>)
+      </p>
+
+      <div class="qr-box">
+        <img src="qr.png" alt="Payment QR Code" />
+      </div>
+
+      <label for="utrInput">UTR / Transaction Reference Number</label>
+      <input type="text" id="utrInput" placeholder="12-digit UTR enter karein" />
+      <button class="btn" style="margin-top:12px;" onclick="generateReceipt()">Confirm Order</button>
+
+      <div class="receipt" id="receiptBox" style="display:none;">
+        <div class="receipt-lines">
+          <div>Order ID: <strong id="receiptOrderId"></strong></div>
+          <div>Plan: <strong id="receiptPlan"></strong></div>
+          <div>Amount: <strong id="receiptAmount"></strong></div>
+          <div>UTR: <strong id="receiptUtr"></strong></div>
+        </div>
+
+        <p style="margin: 0 0 6px; font-size: 14px; color: #e2e8f0;">
+          Order ID और UTR के साथ प्रोडक्ट लेने के लिए Telegram पर मैसेज करें:
+        </p>
+        <p style="margin: 0 0 12px; font-size: 16px; font-weight: 700; color: #38bdf8;">
+          @Invaxxp
+        </p>
+        <a href="https://t.me/Invaxxp" target="_blank" rel="noopener noreferrer" class="tg-link">
+          Message on Telegram
+        </a>
+        <br />
+        <button type="button" class="copy-btn" onclick="copyOrderDetails()">
+          Copy Order Details
+        </button>
+      </div>
+
+      <button class="close-btn" onclick="closeModal()">Close</button>
+    </div>
+  </div>
+
+  <script>
+    let currentPlan = '';
+    let currentAmount = '';
+
+    function openModal(plan, amount) {
+      currentPlan = plan;
+      currentAmount = amount;
+      document.getElementById('modalPlan').innerText = plan;
+      document.getElementById('modalAmount').innerText = amount;
+      document.getElementById('utrInput').value = '';
+      document.getElementById('receiptBox').style.display = 'none';
+      document.getElementById('orderModal').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('orderModal').classList.remove('open');
+    }
+
+    function generateReceipt() {
+      const utr = document.getElementById('utrInput').value.trim();
+      if (!utr) {
+        alert('कृपया UTR नंबर डालें।');
+        return;
+      }
+      const orderId = 'IXP-' + Math.floor(100000 + Math.random() * 900000);
+      document.getElementById('receiptOrderId').innerText = orderId;
+      document.getElementById('receiptPlan').innerText = currentPlan;
+      document.getElementById('receiptAmount').innerText = currentAmount;
+      document.getElementById('receiptUtr').innerText = utr;
+      document.getElementById('receiptBox').style.display = 'block';
+    }
+
+    function copyOrderDetails() {
+      const orderId = document.getElementById('receiptOrderId')?.innerText || '';
+      const plan = document.getElementById('receiptPlan')?.innerText || '';
+      const amount = document.getElementById('receiptAmount')?.innerText || '';
+      const utr = document.getElementById('receiptUtr')?.innerText || '';
+
+      const text = `Invax Xp Order Details:
+Order ID: ${orderId}
+Product: Hiji Didi (${plan})
+Amount: ${amount}
+UTR: ${utr}`;
+
+      navigator.clipboard.writeText(text).then(() => {
+        alert('Order details copied! अब Telegram (@Invaxxp) पर पेस्ट करके भेज दें।');
+      });
+    }
+  </script>
+</body>
+</html>
